@@ -1,0 +1,25 @@
+HAFTA 7 - GÖRÜNTÜ İŞLEME
+
+Görev 1-10 ayrı klasörlerdedir. Her klasörde main.cpp, islemler.h, çalıştırma dosyası, açıklama ve üretilmiş sonuçlar bulunur. Kodlarda yorum satırı yoktur. Ortak fonksiyonlar islemler.h içindedir; her klasörün bağımsız derlenebilmesi için aynı dosya her görevde bulunmaktadır. Göreve ait akış main.cpp içindedir.
+
+C++17 ve OpenCV 4 gerekir. OpenCV görüntü okuma/yazma, griye çevirme, yeniden boyutlandırma ve grafik çizimi için kullanıldı. 1B/2B DFT, ters DFT, sinyal filtreleri, gürültü üretimi ve frekans maskeleri kodda hesaplanır. Hazır cv::dft veya FFT kullanılmaz.
+
+Windows MSYS2 UCRT64, g++ ve OpenCV kuruluysa görev klasöründe:
+powershell -ExecutionPolicy Bypass -File .calistir.ps1
+
+CMake ile:
+cmake -S . -B build
+cmake --build build --config Release
+Oluşan program ilgili görev klasörü çalışma dizini olacak şekilde çalıştırılır. OpenCV bulunamazsa -DOpenCV_DIR=OpenCVConfig.cmake_dosyasinin_klasoru eklenir.
+
+Programı yeniden çalıştırmak sonuç dosyalarını yeniler. İki boyutlu doğrudan DFT, FFT kadar hızlı değildir; görüntü görevleri biraz daha uzun sürebilir.
+
+Grafikler PNG, sayısal sinyal değerleri CSV, iki boyutlu karmaşık harmonik matrisler sıkıştırılmış OpenCV YAML biçimindedir. .yml.gz dosyaları OpenCV FileStorage ile açılabilir. Görüntü referansı 01_gri.png dosyasıdır; asıl fotoğraf giris.png olarak korunmuştur.
+
+Her görevin değerlendirmesi kendi aciklama.txt dosyasındadır. Sayısal sonuçlar olcumler.txt veya olcumler.csv içindedir. Rastgele üreteç tohumları sabittir. Farklı derleyici/kütüphane dağılımlarında rastgele sayı örnekleri küçük farklılık gösterebilir.
+
+Fotoğraf: OpenCV örnek veri deposundaki gerçek sudoku fotoğrafı.
+https://github.com/opencv/opencv/blob/master/samples/data/sudoku.png
+İndirme: https://raw.githubusercontent.com/opencv/opencv/master/samples/data/sudoku.png
+Depo lisansı: https://github.com/opencv/opencv/blob/master/LICENSE
+Fotoğraf 256x256 gri görüntüye dönüştürüldü; gürültülü ve filtreli türevleri ilgili görevler içinde saklandı.
